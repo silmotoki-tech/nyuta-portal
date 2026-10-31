@@ -9,7 +9,7 @@ const TOOLS = [
     name: "麻酔量計算",
     description: "体重・処置から投与量を自動計算",
     url: "https://silmotoki-tech.github.io/-Anesthesia-Dose-Calculator/",
-    icon: "syringe", // syringe / yen / paw
+    icon: "syringe", // syringe / yen / paw / calendar / book / letter
     color: "#5B7FBF"
   },
   {
@@ -68,5 +68,13 @@ const TOOLS = [
     url: "https://docs.google.com/forms/d/e/1FAIpQLSfWj2_cOI8knAMMRc-qH2nX6JagOlaACqBB28XLIzRxRvrz7w/viewform",
     icon: "syringe",
     color: "#6b4834"
+  },
+  {
+    id: "otegami",
+    name: "お手紙印刷",
+    description: "飼い主さんへの診察のまとめを印刷",
+    url: "https://silmotoki-tech.github.io/nyuta-otegami/",
+    icon: "letter",
+    color: "#6fb82b"
   }
 ];
