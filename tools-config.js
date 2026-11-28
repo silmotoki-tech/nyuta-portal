@@ -76,5 +76,29 @@ const TOOLS = [
     url: "https://silmotoki-tech.github.io/nyuta-otegami/",
     icon: "letter",
     color: "#6fb82b"
+  },
+  {
+    id: "chatgpt-nyuin",
+    name: "入院記録(ChatGPT)",
+    description: "入院の記録をChatGPTで残す部屋",
+    url: "https://chatgpt.com/g/g-p-6affab4a24208191aea959ad4ceb82d0/project",
+    icon: "paw",
+    color: "#5B7FBF"
+  },
+  {
+    id: "chatgpt-shujutsu",
+    name: "手術記録(ChatGPT)",
+    description: "手術の記録をChatGPTで残す部屋",
+    url: "https://chatgpt.com/g/g-p-6affaa19af208191a6b5d38d0d59b392/project",
+    icon: "syringe",
+    color: "#5B7FBF"
+  },
+  {
+    id: "chatgpt-kango",
+    name: "看護業務(仮)(ChatGPT)",
+    description: "看護業務の相談・記録の部屋(試行中)",
+    url: "https://chatgpt.com/g/g-p-6affb7a5ab288191ad058676bbd54ee3/project",
+    icon: "book",
+    color: "#5B7FBF"
   }
 ];
