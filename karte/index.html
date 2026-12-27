@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>カルテ検索</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Zen+Maru+Gothic:wght@700&display=swap">
+<meta name="robots" content="noindex">
+<link rel="apple-touch-icon" href="../icon-512.png">
+<style>
+/* 色は「病院_デザイン_スライドの決まり」の確定色だけを使う */
+:root{color-scheme:light;--white:#fff;--cha:#4a3528;--sumi:#231815;--green:#4e8f22;--apri:#f2a65a;--tea:#c9b6a3;--pale:#eef6e6}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;display:flex;flex-direction:column;background:var(--pale);color:var(--cha);font:700 17px/1.6 "Noto Sans JP","Hiragino Sans",sans-serif;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+button,a{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+h1,#num,#pad button,#go{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;font-weight:700}
+:focus-visible{outline:4px solid var(--apri);outline-offset:2px}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--green);color:var(--white);padding:12px 20px}
+h1{margin:0 auto;max-width:1240px;font-size:26px;line-height:1.4}
+main{flex:1;width:100%;max-width:1080px;margin:auto;padding:20px;display:grid;gap:16px;align-content:center}
+label,.lab{display:block;font-size:20px}
+#num{display:block;margin:6px 0 12px;padding:4px 20px;border:4px solid var(--cha);border-radius:14px;background:var(--white);color:var(--sumi);font-size:clamp(60px,10vh,112px);line-height:1.25;text-align:center;letter-spacing:.06em;font-variant-numeric:tabular-nums}
+#num i{font-style:normal;color:var(--tea)}
+#msg{margin:0;padding:8px 14px;border-radius:10px;min-height:44px}
+#msg.ng{background:var(--apri);color:var(--sumi)}
+#upd{margin:14px 0 0;padding:0 14px;font-size:15px;font-weight:400}
+#pad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#pad button{min-height:clamp(52px,8.6vh,100px);border:3px solid var(--cha);border-radius:14px;background:var(--white);color:var(--sumi);font-size:42px;line-height:1;cursor:pointer}
+#pad button.t{background:var(--apri);font-size:22px}
+#pad button:active{background:var(--cha);color:var(--white)}
+#go{grid-column:1/-1;display:grid;place-items:center;min-height:clamp(64px,9vh,96px);border-radius:14px;background:var(--green);color:var(--white);font-size:32px;text-decoration:none}
+#go:active{background:var(--sumi)}
+#go.off{background:var(--tea);color:var(--cha)}
+/* 本番は横向きのiPad。画面の高さいっぱいに使う */
+@media(min-width:820px) and (orientation:landscape){
+main{max-width:1280px;margin:0 auto;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:32px;align-content:stretch;align-items:stretch;min-height:0}
+main>section:first-child{align-self:center}
+.lab{font-size:26px}
+#num{font-size:clamp(88px,12.5vw,150px);padding:8px 10px}
+#pad{grid-template-rows:repeat(4,minmax(0,1fr)) minmax(0,1.05fr)}
+#pad button{min-height:0;font-size:clamp(40px,7vh,60px)}
+#pad button.t{font-size:26px}
+#go{font-size:38px;min-height:0}}
+</style>
+<header><h1>カルテ検索</h1></header>
+<main>
+<section>
+<span class="lab">診察券番号</span>
+<output id="num" aria-live="polite" aria-label="入れた診察券番号"></output>
+<p id="msg" role="status"></p>
+<p id="upd"></p>
+</section>
+<section id="pad" aria-label="数字ボタン">
+<button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button>
+<button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button>
+<button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button>
+<button data-k="all" class="t">全部消す</button><button data-k="0">0</button><button data-k="del" class="t">1つ消す</button>
+<a id="go" role="button" tabindex="0" target="_blank" rel="noopener">表紙を開く</a>
+</section>
+</main>
+<script>
+{
+const base='https://app.notion.com/p/';
+// 診察券番号 → Notionの表紙ページのID。pages.json から読む(名前は持たない)
+let pages=null;
+const $=i=>document.getElementById(i),num=$('num'),msg=$('msg'),go=$('go');
+let v='';
+const full=()=>v.padStart(5,'0');
+function say(t,ng){msg.textContent=t;msg.className=ng?'ng':''}
+function draw(){
+  const z=document.createElement('i');z.textContent='0'.repeat(5-v.length);
+  num.replaceChildren(z,v);
+  go.classList.toggle('off',!v);
+  const id=v&&pages&&pages[full()];
+  if(id)go.href=base+id;else go.removeAttribute('href');
+}
+function key(k){
+  if(k==='all')v='';
+  else if(k==='del')v=v.slice(0,-1);
+  else if(v.length<5&&!(v===''&&k==='0'))v+=k;
+  say('頭の0は入れなくて大丈夫です');draw();
+}
+document.querySelectorAll('#pad button').forEach(b=>b.addEventListener('click',()=>key(b.dataset.k)));
+go.addEventListener('click',e=>{
+  if(!v){e.preventDefault();say('番号を入れてから押してください',true);return}
+  if(!pages){e.preventDefault();say('番号の一覧を読み込めていません。画面を開き直してください',true);return}
+  const n=full();
+  if(!pages[n]){e.preventDefault();say(n+' は見つかりません。番号をもう一度見てください',true);return}
+  // 開いた後は番号を空に戻し、次の子との取り違えを防ぐ
+  setTimeout(()=>{v='';draw();say(n+' を開きました。開いたら、まず名前を見てください')},300);
+});
+addEventListener('keydown',e=>{
+  if(e.metaKey||e.ctrlKey||e.altKey)return;
+  if(/^[0-9]$/.test(e.key))key(e.key);
+  else if(e.key==='Backspace')key('del');
+  else if(e.key==='Escape')key('all');
+  else if(e.key==='Enter'&&!e.target.closest('button')){e.preventDefault();go.click()}
+});
+fetch('pages.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+  pages=d.pages;$('upd').textContent='番号の最終更新 '+d.updated.replaceAll('-','/');draw();
+}).catch(()=>say('番号の一覧を読み込めませんでした。画面を開き直してください',true));
+say('頭の0は入れなくて大丈夫です');draw();
+}
+</script>
+</body>
+</html>

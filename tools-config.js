@@ -9,7 +9,7 @@ const TOOLS = [
     name: "麻酔量計算",
     description: "体重・処置から投与量を自動計算",
     url: "https://silmotoki-tech.github.io/-Anesthesia-Dose-Calculator/",
-    icon: "syringe", // syringe / yen / paw / calendar / book / letter
+    icon: "syringe", // syringe / yen / paw / calendar / book / letter / search
     color: "#5B7FBF"
   },
   {
@@ -100,5 +100,13 @@ const TOOLS = [
     url: "https://chatgpt.com/g/g-p-6affb7a5ab288191ad058676bbd54ee3/project",
     icon: "book",
     color: "#5B7FBF"
+  },
+  {
+    id: "karte-kensaku",
+    name: "カルテ検索",
+    description: "診察券番号から表紙(Notion)を開く",
+    url: "https://silmotoki-tech.github.io/nyuta-portal/karte/",
+    icon: "search",
+    color: "#6fb82b"
   }
 ];
